@@ -147,6 +147,8 @@ export class AuthService {
         payload?.username ??
         payload?.sub ??
         fallbackUser,
+      fullName: res.user?.fullName ?? res.user?.name,
+      email: res.user?.email,
       role,
       mock: false,
     } satisfies Session;

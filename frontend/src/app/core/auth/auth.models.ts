@@ -9,6 +9,8 @@ export const ROLE_LABELS: Record<Role, string> = {
 export interface Session {
   token: string;
   username: string;
+  fullName?: string;
+  email?: string;
   role: Role;
   /** true si la sesión viene del login simulado de desarrollo. */
   mock: boolean;
@@ -19,7 +21,7 @@ export interface LoginResponse {
   accessToken?: string;
   access_token?: string;
   token?: string;
-  user?: { username?: string; name?: string; role?: string };
+  user?: { username?: string; fullName?: string; email?: string; name?: string; role?: string };
 }
 
 export interface JwtPayload {
