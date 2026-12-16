@@ -65,8 +65,10 @@ import { RoomTypeItem, formatCop } from './catalog.models';
     }
     .row {
       display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.35rem 0.5rem;
       margin-top: 0.3rem;
     }
     .name {

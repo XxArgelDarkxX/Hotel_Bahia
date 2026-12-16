@@ -125,7 +125,15 @@ select {
   }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 560px) {
+  .catalog {
+    padding: 1rem 0.85rem 2rem;
+  }
+
+  .row .btn {
+    width: 100%;
+  }
+
   .grid {
     grid-template-columns: 1fr;
   }

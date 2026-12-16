@@ -204,14 +204,16 @@ export class BookingPageComponent implements OnInit {
       this.children.set(children);
     }
 
-    const username = this.auth.session()?.username;
-    if (this.isGuest() && username) {
-      const memory = loadGuestMemory(username);
-      if (memory.guestName) {
-        this.guestName.set(memory.guestName);
+    const session = this.auth.session();
+    if (this.isGuest() && session) {
+      const memory = loadGuestMemory(session.username);
+      const defaultName = memory.guestName || session.fullName || '';
+      const defaultEmail = memory.guestEmail || session.email || '';
+      if (defaultName) {
+        this.guestName.set(defaultName);
       }
-      if (memory.guestEmail) {
-        this.guestEmail.set(memory.guestEmail);
+      if (defaultEmail) {
+        this.guestEmail.set(defaultEmail);
       }
     }
 
